@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+portfolio/before.json
+portfolio/after.json
+*.tfstate
+*.tfstate.*
+.terraform/
+.env

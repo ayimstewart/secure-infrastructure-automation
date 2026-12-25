@@ -1,0 +1,21 @@
+---
+- name: Collect three read-only baseline checks in the disposable RHEL 9 lab
+  hosts: lab_rhel9
+  gather_facts: true
+  become: false
+  tasks:
+    - name: Require explicitly named lab hosts and RHEL family version 9
+      ansible.builtin.assert:
+        that:
+          - ansible_facts.os_family == "RedHat"
+          - ansible_facts.distribution_major_version == "9"
+          - lab_authorized | default(false) | bool
+    - name: Execute the audit script without modifying system configuration
+      ansible.builtin.script: audit.py collect
+      args:
+        executable: python3
+      register: observations
+      changed_when: false
+    - name: Print JSON snapshot for saving and comparison
+      ansible.builtin.debug:
+        msg: "{{ observations.stdout | from_json }}"
